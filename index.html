@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salida Dinamos - Adolescentes Dinamos</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        montserrat: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#14532d',
+                        },
+                        accent: {
+                            50: '#fffbeb',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                            700: '#b45309',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7fee7;
+        }
+        .hero-pattern {
+            background-color: #14532d;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.15) 1px, transparent 0), radial-gradient(rgba(255, 255, 255, 0.15) 1px, transparent 0);
+            background-size: 24px 24px;
+            background-position: 0 0, 12px 12px;
+        }
+    </style>
+</head>
+<body class="min-h-screen text-slate-800 antialiased flex flex-col justify-between selection:bg-brand-100">
+
+    <!-- Header/Hero Section -->
+    <header class="hero-pattern text-white py-12 px-4 shadow-xl relative overflow-hidden rounded-b-[2rem]">
+        <!-- Decorative circular elements -->
+        <div class="absolute -top-10 -left-10 w-40 h-40 bg-brand-600 rounded-full opacity-20 blur-xl"></div>
+        <div class="absolute -bottom-10 -right-10 w-60 h-60 bg-accent-500 rounded-full opacity-10 blur-2xl"></div>
+
+        <div class="max-w-5xl mx-auto text-center relative z-10">
+            <span class="inline-block bg-brand-700/80 border border-brand-500 text-brand-100 text-xs uppercase tracking-widest font-bold py-1.5 px-4 rounded-full mb-4">
+                <i class="fas fa-church mr-1.5 text-accent-500"></i> Iglesia Plenitud de Vida en Cristo
+            </span>
+            <h1 class="font-montserrat text-4xl md:text-6xl font-extrabold tracking-tight leading-tight text-white mb-2 drop-shadow-md">
+                Adolescentes <span class="text-accent-500">Dinamos</span>
+            </h1>
+            <p class="text-lg md:text-xl font-medium text-brand-100 mb-6 max-w-2xl mx-auto">
+                Salida de Adolescentes y Familia a los Dinamos
+            </p>
+            
+            <div class="inline-flex items-center gap-3 bg-brand-900/90 border border-brand-700/50 rounded-2xl p-4 shadow-2xl backdrop-blur-sm">
+                <div class="bg-brand-600 p-3 rounded-xl text-center flex flex-col justify-center min-w-[65px]">
+                    <span class="text-2xl font-bold font-montserrat leading-none">06</span>
+                    <span class="text-[10px] uppercase font-bold tracking-wider mt-1 opacity-80">Junio</span>
+                </div>
+                <div class="text-left pr-4">
+                    <p class="text-xs uppercase tracking-wider text-brand-300 font-semibold">Próximo sábado</p>
+                    <p class="text-sm md:text-base font-bold text-white">Un tiempo con Dios y su Iglesia en la naturaleza</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Countdown Section -->
+    <section class="max-w-5xl w-full mx-auto -mt-6 px-4">
+        <div class="bg-white rounded-2xl shadow-lg p-5 border border-brand-100 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center">
+                    <i class="fas fa-clock text-lg animate-pulse"></i>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-slate-800 text-sm md:text-base">Tiempo restante para salir</h3>
+                    <p class="text-xs text-slate-500">Sábado 6 de Junio, Cita 8:00 AM</p>
+                </div>
+            </div>
+            
+            <!-- Dynamic Countdown Display -->
+            <div id="countdown" class="grid grid-cols-4 gap-3 text-center w-full md:w-auto">
+                <div class="bg-slate-50 border border-slate-100 rounded-lg p-2 min-w-[60px] md:min-w-[70px]">
+                    <span id="days" class="block font-montserrat text-xl md:text-2xl font-extrabold text-brand-700">00</span>
+                    <span class="text-[9px] uppercase font-semibold text-slate-400">Días</span>
+                </div>
+                <div class="bg-slate-50 border border-slate-100 rounded-lg p-2 min-w-[60px] md:min-w-[70px]">
+                    <span id="hours" class="block font-montserrat text-xl md:text-2xl font-extrabold text-brand-700">00</span>
+                    <span class="text-[9px] uppercase font-semibold text-slate-400">Horas</span>
+                </div>
+                <div class="bg-slate-50 border border-slate-100 rounded-lg p-2 min-w-[60px] md:min-w-[70px]">
+                    <span id="minutes" class="block font-montserrat text-xl md:text-2xl font-extrabold text-brand-700">00</span>
+                    <span class="text-[9px] uppercase font-semibold text-slate-400">Minutos</span>
+                </div>
+                <div class="bg-slate-50 border border-slate-100 rounded-lg p-2 min-w-[60px] md:min-w-[70px]">
+                    <span id="seconds" class="block font-montserrat text-xl md:text-2xl font-extrabold text-accent-600">00</span>
+                    <span class="text-[9px] uppercase font-semibold text-slate-400">Segundos</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content Area -->
+    <main class="max-w-5xl w-full mx-auto px-4 py-8 flex-grow">
+        
+        <!-- Key Logistics Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+            <!-- Logistics details card -->
+            <div class="bg-white rounded-2xl p-6 shadow-md border border-brand-100 flex flex-col justify-between">
+                <div>
+                    <h2 class="text-xl font-bold font-montserrat text-brand-800 mb-4 pb-2 border-b border-slate-100 flex items-center gap-2">
+                        <i class="fas fa-route text-brand-600"></i> Logística y Cita
+                    </h2>
+                    <div class="space-y-4">
+                        <div class="flex gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fas fa-bell"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-800 text-sm">Cita: 8:00 AM Puntual</h4>
+                                <p class="text-xs text-slate-600 mt-1">Saldremos puntuales para aprovechar el día y llegar a tiempo al parque de los Dinamos.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-orange-50 text-orange-600 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-800 text-sm">¿Vas a llegar directo?</h4>
+                                <p class="text-xs text-slate-600 mt-1">Si planeas llegar directamente a Los Dinamos, por favor avisa con anticipación a los líderes.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form block inside Card to Notify Leaders -->
+                <div class="mt-6 pt-6 border-t border-slate-100">
+                    <h4 class="font-bold text-slate-800 text-xs uppercase tracking-wider mb-2 text-slate-400">¿Llegarás directo? Avisa ahora</h4>
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <input id="family-name-direct" type="text" placeholder="Ej. Familia Martínez" 
+                               class="bg-slate-50 border border-slate-200 text-sm rounded-xl px-3 py-2 flex-grow focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        <button onclick="sendDirectNotification()" 
+                                class="bg-brand-600 hover:bg-brand-700 text-white font-semibold text-xs py-2 px-4 rounded-xl transition flex items-center justify-center gap-2">
+                            <i class="fab fa-whatsapp"></i> Avisar por WhatsApp
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Financials & Interactive Calculator Card -->
+            <div class="bg-white rounded-2xl p-6 shadow-md border border-brand-100 flex flex-col justify-between">
+                <div>
+                    <h2 class="text-xl font-bold font-montserrat text-brand-800 mb-4 pb-2 border-b border-slate-100 flex items-center gap-2">
+                        <i class="fas fa-wallet text-brand-600"></i> Costos de Entrada
+                    </h2>
+                    
+                    <div class="grid grid-cols-2 gap-3 mb-4">
+                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                            <span class="text-xs text-slate-500 uppercase tracking-wider block font-medium">Entrada Personal</span>
+                            <span class="text-2xl font-extrabold text-slate-800 font-montserrat">$30 <span class="text-xs text-slate-500 font-sans font-normal">pesos por pers.</span></span>
+                        </div>
+                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                            <span class="text-2xl font-extrabold text-slate-800 font-montserrat">$70 <span class="text-xs text-slate-500 font-sans font-normal">($20 cuota + $50 estac.)</span></span>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Calculator Widget -->
+                    <div class="bg-brand-50/60 rounded-xl p-4 border border-brand-100">
+                        <h4 class="text-xs font-bold text-brand-800 uppercase tracking-wider mb-3 flex items-center gap-1.5">
+                            <i class="fas fa-calculator text-brand-600"></i> Calculadora de presupuesto familiar
+                        </h4>
+                        
+                        <div class="grid grid-cols-2 gap-3 mb-3">
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-500 mb-1" for="calc-people">Personas:</label>
+                                <input type="number" id="calc-people" min="1" value="3" oninput="calculateFamilyCost()"
+                                       class="w-full bg-white border border-slate-200 text-sm rounded-lg px-2 py-1.5 focus:outline-none focus:ring-1 focus:ring-brand-500">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-500 mb-1" for="calc-cars">Vehículos (Autos):</label>
+                                <input type="number" id="calc-cars" min="0" value="1" oninput="calculateFamilyCost()"
+                                       class="w-full bg-white border border-slate-200 text-sm rounded-lg px-2 py-1.5 focus:outline-none focus:ring-1 focus:ring-brand-500">
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between pt-2 border-t border-brand-200/50">
+                            <span class="text-xs font-bold text-brand-800">Costo total estimado:</span>
+                            <span id="total-cost" class="text-lg font-extrabold text-brand-700 font-montserrat">$160 MXN</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Interactive Schedule / Agenda Section -->
+        <section class="bg-white rounded-2xl p-6 md:p-8 shadow-md border border-brand-100 mb-8 overflow-hidden">
+            <h2 class="text-2xl font-bold font-montserrat text-brand-800 mb-6 pb-2 border-b border-slate-100 flex items-center gap-2">
+                <i class="fas fa-calendar-day text-brand-600 animate-bounce"></i> Cronograma de Actividades (Agenda)
+            </h2>
+            
+            <div class="relative">
+                <!-- Vertical timeline bar for desktop -->
+                <div class="absolute left-4 md:left-1/2 top-2 bottom-2 w-0.5 bg-brand-100 transform -translate-x-1/2 hidden md:block"></div>
+                <!-- Vertical timeline bar for mobile -->
+                <div class="absolute left-4 top-2 bottom-2 w-0.5 bg-brand-100 md:hidden"></div>
+
+                <!-- Timeline Items -->
+                <div class="space-y-6 relative z-10">
+                    
+                    <!-- Item 1 -->
+                    <div class="flex flex-col md:flex-row items-start md:justify-between md:items-center relative pl-10 md:pl-0">
+                        <!-- Left text / space for desktop -->
+                        <div class="w-full md:w-[45%] text-left md:text-right md:pr-8 order-2 md:order-1">
+                            <h4 class="font-bold text-base text-slate-800">Salida puntual</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">Comenzamos nuestro viaje en carretera. ¡No te quedes atrás!</p>
+                        </div>
+                        <!-- Node Circle representing current action -->
+                        <div class="absolute left-0 md:left-1/2 w-8 h-8 rounded-full bg-brand-600 border-4 border-brand-50 flex items-center justify-center transform md:-translate-x-1/2 text-white text-xs z-10 order-1 md:order-2">
+                            <i class="fas fa-bus-alt"></i>
+                        </div>
+                        <!-- Right timestamp / info -->
+                        <div class="w-full md:w-[45%] md:pl-8 order-3">
+                            <span class="inline-block px-3 py-1 bg-brand-100 text-brand-800 rounded-full font-montserrat font-bold text-xs">8:00 AM</span>
+                        </div>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="flex flex-col md:flex-row items-start md:justify-between md:items-center relative pl-10 md:pl-0">
+                        <div class="w-full md:w-[45%] md:text-right md:pr-8 order-3 md:order-1">
+                            <span class="inline-block px-3 py-1 bg-amber-100 text-amber-800 rounded-full font-montserrat font-bold text-xs">9:30 AM</span>
+                        </div>
+                        <div class="absolute left-0 md:left-1/2 w-8 h-8 rounded-full bg-amber-500 border-4 border-amber-50 flex items-center justify-center transform md:-translate-x-1/2 text-white text-xs z-10 order-2">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <div class="w-full md:w-[45%] md:pl-8 order-2 md:order-3">
+                            <h4 class="font-bold text-base text-slate-800">Devocional</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">Un momento especial para conectar con la palabra de Dios rodeados de su creación.</p>
+                        </div>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="flex flex-col md:flex-row items-start md:justify-between md:items-center relative pl-10 md:pl-0">
+                        <div class="w-full md:w-[45%] md:pr-8 order-2 md:order-1 md:text-right">
+                            <h4 class="font-bold text-base text-slate-800">Actividades</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">Dinámicas divertidas y juegos de integración para todos los adolescentes.</p>
+                        </div>
+                        <div class="absolute left-0 md:left-1/2 w-8 h-8 rounded-full bg-brand-600 border-4 border-brand-50 flex items-center justify-center transform md:-translate-x-1/2 text-white text-xs z-10 order-1 md:order-2">
+                            <i class="fas fa-running"></i>
+                        </div>
+                        <div class="w-full md:w-[45%] md:pl-8 order-3">
+                            <span class="inline-block px-3 py-1 bg-brand-100 text-brand-800 rounded-full font-montserrat font-bold text-xs">10:00 AM</span>
+                        </div>
+                    </div>
+
+                    <!-- Item 4 -->
+                    <div class="flex flex-col md:flex-row items-start md:justify-between md:items-center relative pl-10 md:pl-0">
+                        <div class="w-full md:w-[45%] md:text-right md:pr-8 order-3 md:order-1">
+                            <span class="inline-block px-3 py-1 bg-sky-100 text-sky-800 rounded-full font-montserrat font-bold text-xs">11:00 AM</span>
+                        </div>
+                        <div class="absolute left-0 md:left-1/2 w-8 h-8 rounded-full bg-sky-500 border-4 border-sky-50 flex items-center justify-center transform md:-translate-x-1/2 text-white text-xs z-10 order-2">
+                            <i class="fas fa-ship"></i>
+                        </div>
+                        <div class="w-full md:w-[45%] md:pl-8 order-2 md:order-3">
+                            <h4 class="font-bold text-base text-slate-800">Caminata al río y concurso de barcos</h4>
+                            <p class="text-xs text-slate-600 mt-0.5 font-semibold">¡Preparen sus mejores diseños! Disfrutaremos el río con un divertido concurso.</p>
+                        </div>
+                    </div>
+
+                    <!-- Item 5 -->
+                    <div class="flex flex-col md:flex-row items-start md:justify-between md:items-center relative pl-10 md:pl-0">
+                        <div class="w-full md:w-[45%] md:pr-8 order-2 md:order-1 md:text-right">
+                            <h4 class="font-bold text-base text-slate-800">Comida</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">Tiempo para convivir en familia y compartir los guisados que trajimos.</p>
+                        </div>
+                        <div class="absolute left-0 md:left-1/2 w-8 h-8 rounded-full bg-emerald-600 border-4 border-emerald-50 flex items-center justify-center transform md:-translate-x-1/2 text-white text-xs z-10 order-1 md:order-2">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                        <div class="w-full md:w-[45%] md:pl-8 order-3">
+                            <span class="inline-block px-3 py-1 bg-emerald-100 text-emerald-800 rounded-full font-montserrat font-bold text-xs">1:00 PM</span>
+                        </div>
+                    </div>
+
+                    <!-- Item 6 -->
+                    <div class="flex flex-col md:flex-row items-start md:justify-between md:items-center relative pl-10 md:pl-0">
+                        <div class="w-full md:w-[45%] md:text-right md:pr-8 order-3 md:order-1">
+                            <span class="inline-block px-3 py-1 bg-brand-100 text-brand-800 rounded-full font-montserrat font-bold text-xs">2:00 PM</span>
+                        </div>
+                        <div class="absolute left-0 md:left-1/2 w-8 h-8 rounded-full bg-brand-600 border-4 border-brand-50 flex items-center justify-center transform md:-translate-x-1/2 text-white text-xs z-10 order-2">
+                            <i class="fas fa-puzzle-piece"></i>
+                        </div>
+                        <div class="w-full md:w-[45%] md:pl-8 order-2 md:order-3">
+                            <h4 class="font-bold text-base text-slate-800">Actividades extra</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">Últimos juegos grupales, fotos del recuerdo y reflexiones antes de partir.</p>
+                        </div>
+                    </div>
+
+                    <!-- Item 7 -->
+                    <div class="flex flex-col md:flex-row items-start md:justify-between md:items-center relative pl-10 md:pl-0">
+                        <div class="w-full md:w-[45%] md:pr-8 order-2 md:order-1 md:text-right">
+                            <h4 class="font-bold text-base text-slate-800">Regreso</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">Empacamos todo y nos preparamos para el retorno a casa. ¡Damos gracias por este día!</p>
+                        </div>
+                        <div class="absolute left-0 md:left-1/2 w-8 h-8 rounded-full bg-rose-600 border-4 border-rose-50 flex items-center justify-center transform md:-translate-x-1/2 text-white text-xs z-10 order-1 md:order-2">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <div class="w-full md:w-[45%] md:pl-8 order-3">
+                            <span class="inline-block px-3 py-1 bg-rose-100 text-rose-800 rounded-full font-montserrat font-bold text-xs">3:00 PM</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Food coordination Section -->
+        <section class="bg-white rounded-2xl p-6 md:p-8 shadow-md border border-brand-100 mb-8">
+            <h2 class="text-2xl font-bold font-montserrat text-brand-800 mb-4 pb-2 border-b border-slate-100 flex items-center gap-2">
+                <i class="fas fa-utensils text-brand-600"></i> Planificación de Alimentos
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Desayuno & Comida Instructions -->
+                <div class="space-y-4">
+                    <div class="p-4 bg-slate-50 rounded-xl border border-slate-100">
+                        <h4 class="font-bold text-slate-800 text-sm flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-amber-500"></span> Desayuno
+                        </h4>
+                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                            Llegar desayunados a la cita de las 8:00 AM o llevar un desayuno práctico y ligero para consumir durante el trayecto.
+                        </p>
+                    </div>
+
+                    <div class="p-4 bg-slate-50 rounded-xl border border-slate-100">
+                        <h4 class="font-bold text-slate-800 text-sm flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-brand-500"></span> Comida (Compartida)
+                        </h4>
+                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                            <strong>Cada familia debe llevar un guisado</strong> para compartir. Es importante que el platillo <strong>no requiera ser calentado</strong> en el lugar. Habrá tostadas disponibles.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Food Recommendations Panel -->
+                <div class="bg-brand-50/50 rounded-xl p-5 border border-brand-100/50">
+                    <h3 class="font-bold text-brand-800 text-sm mb-3 uppercase tracking-wider flex items-center gap-1.5">
+                        <i class="fas fa-lightbulb text-amber-500"></i> Sugerencias de Guisados prácticos
+                    </h3>
+                    <div class="grid grid-cols-2 gap-2 text-xs">
+                        <div class="bg-white p-2.5 rounded-lg shadow-sm border border-brand-100/30 flex items-center gap-2">
+                            <span class="text-brand-600 font-bold">1.</span> Tinga
+                        </div>
+                        <div class="bg-white p-2.5 rounded-lg shadow-sm border border-brand-100/30 flex items-center gap-2">
+                            <span class="text-brand-600 font-bold">2.</span> Papas con chorizo
+                        </div>
+                        <div class="bg-white p-2.5 rounded-lg shadow-sm border border-brand-100/30 flex items-center gap-2">
+                            <span class="text-brand-600 font-bold">3.</span> Rajas con crema
+                        </div>
+                        <div class="bg-white p-2.5 rounded-lg shadow-sm border border-brand-100/30 flex items-center gap-2">
+                            <span class="text-brand-600 font-bold">4.</span> Picadillo
+                        </div>
+                        <div class="bg-white p-2.5 rounded-lg shadow-sm border border-brand-100/30 flex items-center gap-2">
+                            <span class="text-brand-600 font-bold">5.</span> Ensalada rusa
+                        </div>
+                        <div class="bg-white p-2.5 rounded-lg shadow-sm border border-brand-100/30 flex items-center gap-2">
+                            <span class="text-brand-600 font-bold">6.</span> Ensalada de atún
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tips / Backpack Checklist Section -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <!-- Travel Tips -->
+            <div class="md:col-span-1 bg-gradient-to-br from-amber-50 to-orange-50 rounded-2xl p-6 shadow-md border border-amber-100 flex flex-col justify-between">
+                <div>
+                    <h3 class="text-xl font-bold font-montserrat text-amber-950 mb-4 pb-2 border-b border-amber-200/50 flex items-center gap-2">
+                        <i class="fas fa-campground text-amber-600"></i> Tips del Viaje
+                    </h3>
+                    <ul class="space-y-3.5 text-xs text-amber-900 leading-relaxed">
+                        <li class="flex gap-2">
+                            <span class="text-amber-600 text-xs mt-0.5"><i class="fas fa-sun"></i></span>
+                            <span><strong>Clima de montaña:</strong> En Los Dinamos el clima suele ser fresco y húmedo. Estar preparados para viento o sol ligero.</span>
+                        </li>
+                        <li class="flex gap-2">
+                            <span class="text-amber-600 text-xs mt-0.5"><i class="fas fa-signal"></i></span>
+                            <span><strong>Señal de teléfono:</strong> En algunas partes del parque la señal móvil puede ser muy limitada. ¡Disfruta la desconexión!</span>
+                        </li>
+                        <li class="flex gap-2">
+                            <span class="text-amber-600 text-xs mt-0.5"><i class="fas fa-tint"></i></span>
+                            <span><strong>Hidratación:</strong> Lleva un cilindro con agua fresca para las actividades de campo y la caminata por el río.</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="mt-6 pt-4 border-t border-amber-200/50 text-center">
+                    <span class="text-[10px] uppercase font-bold text-amber-700 tracking-wider">¿Listo para la naturaleza? 🌲</span>
+                </div>
+            </div>
+
+            <!-- Packing Checklist Panel -->
+            <div class="md:col-span-2 bg-white rounded-2xl p-6 shadow-md border border-brand-100 flex flex-col justify-between">
+                <div>
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-2 border-b border-slate-100">
+                        <h3 class="text-xl font-bold font-montserrat text-brand-800 flex items-center gap-2">
+                            <i class="fas fa-suitcase-rolling text-brand-600"></i> Checklist de Mochila
+                        </h3>
+                        <span class="text-xs font-semibold text-slate-500">¿Qué empacar para la salida?</span>
+                    </div>
+
+                    <p class="text-xs text-slate-600 mb-4">
+                        Toca cada elemento conforme lo vayas metiendo a tu mochila para asegurarte de no olvidar nada importante:
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="packing-checklist">
+                        <label onclick="updateBackpackProgress()" class="flex items-center gap-3 p-3 rounded-xl border border-slate-100 bg-slate-50 cursor-pointer hover:bg-slate-100 transition select-none">
+                            <input type="checkbox" class="w-4 h-4 text-brand-600 focus:ring-brand-500 rounded border-slate-300">
+                            <div>
+                                <span class="text-xs font-bold text-slate-800 block">Ropa Cómoda</span>
+                                <span class="text-[10px] text-slate-500">Para jugar y caminar</span>
+                            </div>
+                        </label>
+                        
+                        <label onclick="updateBackpackProgress()" class="flex items-center gap-3 p-3 rounded-xl border border-slate-100 bg-slate-50 cursor-pointer hover:bg-slate-100 transition select-none">
+                            <input type="checkbox" class="w-4 h-4 text-brand-600 focus:ring-brand-500 rounded border-slate-300">
+                            <div>
+                                <span class="text-xs font-bold text-slate-800 block">Gorra / Sombrero</span>
+                                <span class="text-[10px] text-slate-500">Para protegerse del sol</span>
+                            </div>
+                        </label>
+
+                        <label onclick="updateBackpackProgress()" class="flex items-center gap-3 p-3 rounded-xl border border-slate-100 bg-slate-50 cursor-pointer hover:bg-slate-100 transition select-none">
+                            <input type="checkbox" class="w-4 h-4 text-brand-600 focus:ring-brand-500 rounded border-slate-300">
+                            <div>
+                                <span class="text-xs font-bold text-slate-800 block">Sudadera Ligera</span>
+                                <span class="text-[10px] text-slate-500">Por si refresca la temperatura</span>
+                            </div>
+                        </label>
+
+                        <label onclick="updateBackpackProgress()" class="flex items-center gap-3 p-3 rounded-xl border border-slate-100 bg-slate-50 cursor-pointer hover:bg-slate-100 transition select-none">
+                            <input type="checkbox" class="w-4 h-4 text-brand-600 focus:ring-brand-500 rounded border-slate-300">
+                            <div>
+                                <span class="text-xs font-bold text-slate-800 block">Bloqueador Solar</span>
+                                <span class="text-[10px] text-slate-500">Vital para actividades al aire libre</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Backpack Progress Bar -->
+                <div class="mt-6 pt-4 border-t border-slate-100">
+                    <div class="flex justify-between items-center text-xs text-slate-600 mb-1.5 font-medium">
+                        <span>Progreso de empacado:</span>
+                        <span id="backpack-percentage" class="font-bold text-brand-700">0%</span>
+                    </div>
+                    <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                        <div id="backpack-progress-bar" class="bg-gradient-to-r from-brand-500 to-emerald-600 h-full w-0 transition-all duration-300 rounded-full"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Map and park guide -->
+        <section class="bg-slate-900 text-white rounded-2xl p-6 md:p-8 shadow-md">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                <div>
+                    <span class="text-accent-500 font-bold text-xs uppercase tracking-widest block mb-2">Destino de la salida</span>
+                    <h3 class="font-montserrat text-2xl font-extrabold mb-4 flex items-center gap-2">
+                        <i class="fas fa-tree text-brand-500"></i> Parque Nacional Los Dinamos
+                    </h3>
+                    <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                        Los Dinamos es una hermosa área natural protegida al suroeste de la Ciudad de México. Cuenta con bosques templados, cascadas, senderos y es el lugar ideal para que nuestros adolescentes y sus familias disfruten de la creación de Dios, realicen dinámicas de integración y compartan un hermoso tiempo de comunión.
+                    </p>
+                    <div class="flex flex-wrap gap-2 text-xs">
+                        <span class="bg-slate-800 text-slate-200 px-3 py-1.5 rounded-lg border border-slate-700"><i class="fas fa-cloud-sun text-amber-500 mr-1.5"></i>Bosque Templado</span>
+                        <span class="bg-slate-800 text-slate-200 px-3 py-1.5 rounded-lg border border-slate-700"><i class="fas fa-hiking text-brand-500 mr-1.5"></i>Senderos Seguros</span>
+                    </div>
+                </div>
+
+                <div class="relative rounded-xl overflow-hidden shadow-inner bg-slate-800 border border-slate-700 aspect-video md:aspect-auto md:h-full min-h-[200px] flex items-center justify-center">
+                    <!-- Leaflet / Google Map alternative preview representation -->
+                    <div class="absolute inset-0 bg-cover bg-center filter brightness-50" style="background-image: url('https://placehold.co/600x400/14532d/ffffff?text=Ubicación+Los+Dinamos');"></div>
+                    <div class="relative z-10 text-center p-4">
+                        <i class="fas fa-map-marked-alt text-4xl text-brand-500 mb-2"></i>
+                        <h4 class="font-bold text-sm">Parque Nacional Los Dinamos</h4>
+                        <p class="text-[10px] text-slate-300 mt-1 mb-3">Magdalena Contreras, CDMX, México</p>
+                        <a href="https://maps.google.com/?q=Parque+Nacional+Los+Dinamos" target="_blank" 
+                           class="inline-flex items-center gap-1.5 bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs py-1.5 px-3 rounded-lg transition">
+                            <i class="fas fa-external-link-alt"></i> Ver en Google Maps
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer section -->
+    <footer class="bg-brand-900 text-brand-100 py-8 px-4 text-center border-t border-brand-800 mt-12">
+        <div class="max-w-5xl mx-auto">
+            <p class="font-montserrat font-bold text-sm text-white flex items-center justify-center gap-1.5 mb-1.5">
+                <i class="fas fa-church text-accent-500"></i> Iglesia Plenitud de Vida en Cristo
+            </p>
+            <p class="text-[11px] text-brand-300">"Instruye al niño en su camino, y aun cuando fuere viejo no se apartará de él." — Proverbios 22:6</p>
+            <p class="text-[10px] text-brand-400/80 mt-6">
+                © 2026 Adolescentes Dinamos. Todos los derechos reservados. Diseñado para la comunidad.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Application Logic Script -->
+    <script>
+        // Setup initial target date to June 6 of current context year (2026)
+        const targetDate = new Date("June 6, 2026 08:00:00").getTime();
+
+        // Timer function updated every 1 second
+        function updateTimer() {
+            const now = new Date().getTime();
+            const difference = targetDate - now;
+
+            if (difference < 0) {
+                document.getElementById("countdown").innerHTML = "<p class='font-bold text-brand-700 text-sm'>¡El día de la salida ha llegado! 🌲🚌</p>";
+                return;
+            }
+
+            const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = String(days).padStart(2, '0');
+            document.getElementById("hours").innerText = String(hours).padStart(2, '0');
+            document.getElementById("minutes").innerText = String(minutes).padStart(2, '0');
+            document.getElementById("seconds").innerText = String(seconds).padStart(2, '0');
+        }
+
+        // Run timer update immediately and establish interval
+        updateTimer();
+        setInterval(updateTimer, 1000);
+
+        // ----------------------------------------------------
+        // LOGISTICS: Send Notification through WhatsApp
+        // ----------------------------------------------------
+        function sendDirectNotification() {
+            const familyName = document.getElementById("family-name-direct").value.trim();
+            if (!familyName) {
+                alert("Por favor escribe el nombre de tu familia.");
+                return;
+            }
+
+            const baseMessage = `¡Hola Líderes! 👋 Confirmamos que la familia *${familyName}* vamos a llegar directo a los Dinamos para la salida de Adolescentes. Nos vemos allá a tiempo.`;
+            const encodedMessage = encodeURIComponent(baseMessage);
+            const whatsappUrl = `https://wa.me/?text=${encodedMessage}`;
+            
+            // Simulating messaging window redirect
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // ----------------------------------------------------
+        // CALCULATOR: Family Budget Cost Calculator
+        // ----------------------------------------------------
+        function calculateFamilyCost() {
+            const peopleInput = document.getElementById("calc-people");
+            const carsInput = document.getElementById("calc-cars");
+
+            let people = parseInt(peopleInput.value);
+            let cars = parseInt(carsInput.value);
+
+            // Bounds check
+            if (isNaN(people) || people < 0) people = 0;
+            if (isNaN(cars) || cars < 0) cars = 0;
+
+            const costPerPerson = 30;
+            const costPerCar = 70; // 20 entry fee + 50 parking
+
+            const total = (people * costPerPerson) + (cars * costPerCar);
+
+            document.getElementById("total-cost").innerText = `$${total} MXN`;
+        }
+
+        // ----------------------------------------------------
+        // CHECKLIST: Backpack Tracker
+        // ----------------------------------------------------
+        function updateBackpackProgress() {
+            const checklistContainer = document.getElementById("packing-checklist");
+            const checkboxes = checklistContainer.querySelectorAll("input[type='checkbox']");
+            let checkedCount = 0;
+
+            checkboxes.forEach(chk => {
+                const parent = chk.closest('label');
+                if (chk.checked) {
+                    checkedCount++;
+                    parent.classList.add("bg-brand-50/60", "border-brand-200");
+                } else {
+                    parent.classList.remove("bg-brand-50/60", "border-brand-200");
+                }
+            });
+
+            const percentage = (checkedCount / checkboxes.length) * 100;
+            document.getElementById("backpack-percentage").innerText = `${Math.round(percentage)}%`;
+            document.getElementById("backpack-progress-bar").style.width = `${percentage}%`;
+        }
+    </script>
+</body>
+</html>
